@@ -1,0 +1,19 @@
+{
+  "name": "beliyona-learn",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Beliyona Learn \u2014 subscription LMS for courses and books, with Paystack billing. Zero npm dependencies.",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch server.js",
+    "create-admin": "node --disable-warning=ExperimentalWarning scripts/create-admin.js",
+    "seed-demo": "node --disable-warning=ExperimentalWarning scripts/seed-demo.js",
+    "test": "node --disable-warning=ExperimentalWarning --test tests/*.test.js",
+    "reset-password": "node --disable-warning=ExperimentalWarning scripts/reset-password.js"
+  },
+  "license": "UNLICENSED"
+}
