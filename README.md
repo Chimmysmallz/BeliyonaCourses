@@ -42,10 +42,10 @@ The app needs a server with a **persistent disk** (it stores the database and up
 
 1. Put this folder in a new **private** GitHub repo.
 2. In Render: **New → Blueprint**, pick the repo. It reads `render.yaml` (Starter web service + 5 GB disk, roughly $7/month + disk).
-3. Fill in the secret values it asks for: `ADMIN_EMAIL` (your email), `PAYSTACK_SECRET_KEY`, and optionally `RESEND_API_KEY`.
+3. Fill in the secret values it asks for: `ADMIN_EMAIL` (your email), `ADMIN_SETUP_TOKEN` (a long random string, e.g. from `node -e "console.log(require('crypto').randomBytes(24).toString('hex'))"`), `PAYSTACK_SECRET_KEY`, and optionally `RESEND_API_KEY`.
 4. In Render → your service → **Settings → Custom Domains**, add `learn.beliyona.com`.
 5. At your domain’s DNS provider, add a **CNAME** record: `learn` → the `*.onrender.com` address Render shows. HTTPS is issued automatically.
-6. Visit `https://learn.beliyona.com/signup` and sign up with your `ADMIN_EMAIL` — that account becomes the admin.
+6. Visit `https://learn.beliyona.com/signup?setup=<your ADMIN_SETUP_TOKEN>` and sign up with your `ADMIN_EMAIL`. That account becomes the admin. The link only works while no admin exists, so nobody else can claim the role by signing up with your email first. To add more admins later, use `npm run create-admin`.
 
 **Other hosts** (Railway, Fly.io, a VPS): use the `Dockerfile`, mount a volume at `/data`, and set the variables from `.env.example`. Behind a VPS, put Nginx/Caddy in front for HTTPS.
 
