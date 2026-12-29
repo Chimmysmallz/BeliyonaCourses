@@ -17,6 +17,8 @@ services:
         value: https://learn.beliyona.com
       - key: ADMIN_EMAIL
         sync: false
+      - key: ADMIN_SETUP_TOKEN
+        sync: false
       - key: PAYSTACK_SECRET_KEY
         sync: false
       - key: RESEND_API_KEY

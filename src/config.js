@@ -19,6 +19,7 @@ const config = {
   baseUrl: (env.BASE_URL || `http://localhost:${port}`).replace(/\/+$/, ''),
   dataDir: path.resolve(root, env.DATA_DIR || 'data'),
   adminEmail: (env.ADMIN_EMAIL || '').trim().toLowerCase(),
+  adminSetupToken: (env.ADMIN_SETUP_TOKEN || '').trim(),
   paystackSecret: (env.PAYSTACK_SECRET_KEY || '').trim(),
   currency: (env.CURRENCY || 'NGN').toUpperCase(),
   resendKey: (env.RESEND_API_KEY || '').trim(),
